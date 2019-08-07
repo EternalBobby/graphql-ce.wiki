@@ -1,12 +1,12 @@
 **Pay attention:** 
-- `xdebux` must be installed
+- `xdebug` must be installed
 
-1) Create some dir for reports (for example in `{MagentoInstanceDirectory}/var` directory)
+1) Create some dir for reports (for example in `var` directory)
 ```
-$ mkdir -p {MagentoInstanceDirectory}/var/coverage/reports
+$ mkdir -p var/coverage/reports
 ```
 
-2) Modify `/pub/index.php` (or `index.php` according to `nginx` configuration) of a tested Magento instance
+2) Modify `/pub/index.php` (or `index.php` according to `apache` configuration) of a tested Magento instance
 ```php
 <?php
 /**
@@ -20,7 +20,7 @@ use Magento\Framework\App\Bootstrap;
 use Magento\Framework\App\Filesystem\DirectoryList;
 
 try {
-    require __DIR__ . '/../app/bootstrap.php';
+    require __DIR__ . '/app/bootstrap.php';
 } catch (\Exception $e) {
     echo <<<HTML
 <div style="font:12px/1.35em arial, helvetica, sans-serif;">
@@ -45,10 +45,10 @@ $params = $_SERVER;
 $params[Bootstrap::INIT_PARAM_FILESYSTEM_DIR_PATHS] = array_replace_recursive(
     $params[Bootstrap::INIT_PARAM_FILESYSTEM_DIR_PATHS] ?? [],
     [
-        DirectoryList::PUB => [DirectoryList::URL_PATH => ''],
-        DirectoryList::MEDIA => [DirectoryList::URL_PATH => 'media'],
-        DirectoryList::STATIC_VIEW => [DirectoryList::URL_PATH => 'static'],
-        DirectoryList::UPLOAD => [DirectoryList::URL_PATH => 'media/upload'],
+        DirectoryList::PUB => [DirectoryList::URL_PATH => 'pub'],
+        DirectoryList::MEDIA => [DirectoryList::URL_PATH => 'pub/media'],
+        DirectoryList::STATIC_VIEW => [DirectoryList::URL_PATH => 'pub/static'],
+        DirectoryList::UPLOAD => [DirectoryList::URL_PATH => 'pub/media/upload'],
     ]
 );
 $bootstrap = \Magento\Framework\App\Bootstrap::create(BP, $params);
@@ -64,7 +64,8 @@ $writer->process($coverage, '../var/coverage/reports/' . $id . '.cov');
 ```
 
 2) Run tests on a local machine.
-Should be run only tests from `dev/tests/api-functional/testsuite/Magento/GraphQl/*`.
+Should be run only tests from `dev/tests/api-functional/testsuite/Magento/GraphQl/*`.(will run all GraphQL tests)
+`/usr/bin/php /home/user/path/to/magento/vendor/phpunit/phpunit/phpunit --configuration /home/eternalbobby/sites/magento/graphql-ce/dev/tests/api-functional/phpunit_graphql.xml /home/user/path/to/magento/dev/tests/api-functional/testsuite/Magento/GraphQl/Cms`(will run only Cms module tests)
 As result will be generated coverage reports in '../var/coverage/reports/*' for each request from tests.
 
 3) Merge all of reports in one in HTML format.
@@ -73,5 +74,7 @@ $ cd var/coverage
 $ mkdir html
 $ wget https://phar.phpunit.de/phpcov.phar
 $ php phpcov.phar merge ./reports --html=./html
+
+4)Copy `file:///home/user/path/to/magento/var/coverage/html/index.html` and paste it in your browser to see code coverage 
 ```
 
