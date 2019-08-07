@@ -59,7 +59,7 @@ $bootstrap->run($app);
 // Patch start
 $coverage->stop();
 $writer = new \SebastianBergmann\CodeCoverage\Report\PHP();
-$writer->process($coverage, '../var/coverage/reports/' . $id . '.cov');
+$writer->process($coverage, './var/coverage/reports/' . $id . '.cov');
 // Patch end
 ```
 
