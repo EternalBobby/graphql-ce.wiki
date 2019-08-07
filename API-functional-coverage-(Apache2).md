@@ -74,7 +74,6 @@ $ cd var/coverage
 $ mkdir html
 $ wget https://phar.phpunit.de/phpcov.phar
 $ php phpcov.phar merge ./reports --html=./html
-
-4)Copy `file:///home/user/path/to/magento/var/coverage/html/index.html` and paste it in your browser to see code coverage 
 ```
+4)Copy `file:///home/user/path/to/magento/var/coverage/html/index.html` and paste it in your browser to see code coverage 
 
